@@ -1,6 +1,6 @@
 #!/bin/bash
 
-VERSION="7.0.1"
+VERSION="7.0.2"
 
 # Check if EMSDK is set and valid
 if [[ -z "$EMSDK" || ! -d "$EMSDK/upstream/emscripten" ]]; then
