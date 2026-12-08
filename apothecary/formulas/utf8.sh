@@ -7,11 +7,11 @@ FORMULA_TYPES=("osx" "msys2" "linux" "vs" "ios" "watchos" "catos" "xros" "tvos" 
 FORMULA_DEPENDS=()
 
 # define the version
-VER=5.0.0
-VER_=5_0_0
-SHA256="42c36e1ef1307b1186996e4644f9999970e26325670b99019f3408bf0d3c952a"
-SHA256_ZIP="72ee7aeb300f4c25c1b16c65e7b40978d22f397cca6f7372ffc3801117db929e"
-BUILD_ID=3
+VER=5.0.1
+VER_=5_0_1
+SHA256="e9f2bf7fa5f6a0729cbdb9084658951a05016962c223924b956b1f0f1f607942"
+SHA256_ZIP="c4bda77bf7d258d41ee2e7447cf4238445bcca0dee4dd9d352f2b3b462a7ae6f"
+BUILD_ID=4
 DEFINES=""
 
 # tools for git use

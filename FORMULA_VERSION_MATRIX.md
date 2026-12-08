@@ -84,7 +84,7 @@ A **pin** is not “we forgot to bump”. If status is compatibility / major-beh
 | **svgtiny** | `0.1.8` | netsurf package line | n/a | NetSurf libsvgtiny; not a GitHub release train. | `git://git.netsurf-browser.org/libsvgtiny.git` |
 | **tess2** | `1.0.2` | `v1.0.2` | current | Latest stable (`GIT_TAG=master` in formula — verify checkout). | https://github.com/memononen/libtess2 |
 | **uriparser** | `1.0.3` | `uriparser-1.0.3` | updated | Security update; build validation required. | https://github.com/uriparser/uriparser |
-| **utf8** (utfcpp) | `5.0.0` | `v5.0.0` | current | Header-only. Major UTF-16 API expansion; existing UTF-8 APIs retained. | https://github.com/nemtrif/utfcpp |
+| **utf8** (utfcpp) | `5.0.1` | `v5.0.1` | current | Header-only. UTF-16 API expansion and signed-word decoding fix; existing UTF-8 APIs retained. | https://github.com/nemtrif/utfcpp |
 | **videoInput** | `master` (`261bfeee…`) | branch only | pinned-dev | ofTheo fork SHA. Windows capture. | https://github.com/ofTheo/videoInput |
 | **zlib** | `1.4` | `v1.4` | current | Latest stable. | https://github.com/madler/zlib |
 
@@ -247,7 +247,7 @@ formulas:
   shaderc:    { current: "ff84893",  latest: "v2026.4",  status: pinned-dev, pin: "Linux formula; known-good SHA" }
   tess2:      { current: "1.0.2",    latest: "1.0.2",    status: current }
   uriparser:  { current: "1.0.3",    latest: "1.0.3",    status: updated }
-  utf8:       { current: "5.0.0", latest: "5.0.0", status: current, pin: "header-only; UTF-16 APIs" }
+  utf8:       { current: "5.0.1", latest: "5.0.1", status: current, pin: "header-only; UTF-16 APIs and signed-word fix" }
   videoInput: { current: "261bfeee", latest: "master",   status: pinned-dev, pin: "ofTheo SHA" }
   zlib:       { current: "1.4",    latest: "1.4",    status: current }
   fmod:       { current: "44459",    latest: "vendor",   status: vendor }
