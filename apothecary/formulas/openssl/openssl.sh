@@ -6,16 +6,16 @@
 FORMULA_TYPES=("vs" "osx" "ios" "tvos" "xros" "catos" "watchos" "linux" "android" )
 FORMULA_DEPENDS=("zlib")
 
-# OpenSSL 4.1.0 + pinned danoli3/openssl-cmake branch 4.1.
+# OpenSSL 4.1.1 + pinned danoli3/openssl-cmake branch 4.1.
 # Note: openssl-cmake 3.5 + 3.5.7 failed CI (ML-DSA DTLS capability macros).
-VER=4.1.0
+VER=4.1.1
 VERDIR=4.1.0
 VER_TAG="4.1"
 # Upstream rewrote the 4.1 branch commit; this commit has the same tree and parent
 # as the previous pin and is reachable from the branch cloned below.
 OPENSSL_CMAKE_COMMIT=e3096cf2764301c380e0924e516f64240661c738
-SHA1=44d07584cca891b042c38478255228ac4bd379a6
-SHA256=50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd
+SHA1=8d455710281dcd085fd08283e67d1cc63ba04893
+SHA256=cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
 
 BUILD_ID=16
 
@@ -119,6 +119,19 @@ function prepare() {
     apothecaryDepend prepare zlib
     apothecaryDepend build zlib
     apothecaryDepend copy zlib
+
+    # The pinned wrapper records its bundled 4.1.0 submodule. This formula
+    # replaces that source with the verified 4.1.1 archive, so keep the wrapper's
+    # release metadata consistent without disabling its version check.
+    if grep -qx 'VERSION=4.1.1' openssl.upstream &&
+        grep -qx "TARBALL_SHA256=$SHA256" openssl.upstream; then
+        echo "upstream-4.1.1.patch already applied"
+    elif patch --batch --forward -p1 <"$FORMULA_DIR/upstream-4.1.1.patch"; then
+        echo "upstream-4.1.1.patch applied successfully"
+    else
+        echo "Failed to apply upstream-4.1.1.patch"
+        return 1
+    fi
 
     if grep -q 'OPENSSL_RAND_SEED_.*CACHE BOOL.*FORCE)' CMakeLists.txt; then
         echo "rand-seed.patch already applied"
